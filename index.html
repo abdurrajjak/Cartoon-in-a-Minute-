@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cartoon-in-a-Minute Video Generator</title>
+  <meta name="description" content="Turn any idea into a 1-minute cartoon in seconds with Google's Gemini AI."/>
+
+  <!-- Favicons -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎬</text></svg>">
+
+  <!-- Tailwind CDN (fast, no install) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    .gradient-bg { background: linear-gradient(135deg, #6366f1, #a855f7); }
+    .spinner { border: 4px solid #f3f4f6; border-top: 4px solid #6366f1; border-radius: 50%; width: 28px; height: 28px; animation: spin 1s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+<script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.27.0"
+  }
+}
+</script>
+</head>
+
+<body class="min-h-screen flex flex-col gradient-bg text-white">
+
+  <!-- Header -->
+  <header class="p-6 text-center">
+    <h1 class="text-4xl md:text-5xl font-bold mb-2">Cartoon-in-a-Minute 🎬</h1>
+    <p class="text-lg opacity-90">AI turns your script into a 60-second animated video instantly.</p>
+  </header>
+
+  <!-- Main Form -->
+  <main class="flex-1 flex items-center justify-center p-4">
+    <div class="bg-white/10 backdrop-blur-lg rounded-2xl p-8 w-full max-w-2xl shadow-xl">
+      <div class="space-y-6">
+        <div>
+          <label for="prompt-input" class="block text-sm font-medium mb-2">Your Idea / Script (max 300 chars)</label>
+          <textarea id="prompt-input" rows="5" maxlength="300" required
+                    class="w-full p-3 rounded-lg bg-white/20 placeholder-gray-300 text-white focus:outline-none focus:ring-2 focus:ring-purple-400"
+                    placeholder="e.g. A friendly robot teaches kids to recycle."></textarea>
+          <p class="text-xs mt-1 text-right"><span id="charCount">0</span>/300</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="style-select" class="block text-sm font-medium mb-1">Cartoon Style</label>
+            <select id="style-select" class="w-full p-2 rounded bg-white/20 text-white focus:outline-none focus:ring-2 focus:ring-purple-400">
+              <option value="cute and friendly">Cute & Friendly</option>
+              <option value="retro 90s">Retro 90s</option>
+              <option value="pixar-like">Pixar-Like</option>
+              <option value="anime">Anime</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="voice-select" class="block text-sm font-medium mb-1">Voice</label>
+            <select id="voice-select" class="w-full p-2 rounded bg-white/20 text-white focus:outline-none focus:ring-2 focus:ring-purple-400">
+              <option value="with a US female voice">US Female</option>
+              <option value="with a US male voice">US Male</option>
+              <option value="with a UK female voice">UK Female</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="button" id="generate-button"
+                class="w-full py-3 bg-gradient-to-r from-purple-600 to-pink-600 rounded-lg font-semibold text-lg hover:from-purple-700 hover:to-pink-700 transition flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed">
+          <span id="button-text">Generate 1-Minute Cartoon</span>
+          <div id="spinner" class="hidden ml-2 spinner"></div>
+        </button>
+      </div>
+      
+      <!-- Status -->
+      <div id="status" class="mt-4 text-center text-sm h-5"></div>
+
+      <!-- Result -->
+      <div id="result-container" class="mt-8 hidden">
+        <p class="text-sm mb-2">Your video is ready! 🎉</p>
+        <video id="video" controls class="w-full rounded-lg shadow-lg"></video>
+        <div class="mt-4 flex gap-2">
+          <a id="download-link" class="flex-1 text-center py-2 bg-green-600 rounded hover:bg-green-700 cursor-pointer">Download MP4</a>
+          <button id="new-button" class="flex-1 py-2 bg-gray-600 rounded hover:bg-gray-700">Create Another</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="p-4 text-center text-sm opacity-75">
+    Powered by <a href="https://ai.google.dev/gemini-api" target="_blank" class="underline">Google Gemini</a>
+  </footer>
+
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
